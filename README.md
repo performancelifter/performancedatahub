@@ -16,4 +16,5 @@ Mit npm run lint prüfen und mit npm run build erzeugen. Das Verzeichnis out im 
 
 Die Kontaktlinks öffnen das E-Mail-Programm. Die Website speichert die Sprachauswahl im Browser. Vor Veröffentlichung Kontaktdaten und Angaben zu Impressum und Datenschutz ergänzen bzw. prüfen.
 
-Die Texte liegen in app/page.tsx, app/shared.tsx und app/blog-posts.ts. Englische Blogübersetzungen liegen in app/translations/en.json. Die Porträtaufnahme stammt aus dem bisherigen Entwurf. Die beiden Titelmotive wurden mit KI erzeugt. Barlow Condensed und Manrope werden lokal ausgeliefert, Lizenztexte liegen in public.
+Die Texte liegen in app/page.tsx, app/shared.tsx und app/blog-posts.ts. Englische Blogübersetzungen liegen in app/translations/en.json. Porträt, PL-Logo und Zielsetzungspyramide stammen aus dem bisherigen Entwurf. Barlow Condensed und Manrope werden lokal ausgeliefert, Lizenztexte liegen in public.
+
