@@ -11,7 +11,7 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="de">
-      <body>
+      <body id="top">
         <LanguageProvider>
           <Header />
           {children}
