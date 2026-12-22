@@ -44,7 +44,11 @@ export function Header() {
         <Brand />
         <nav id="navigation" className={open ? "open" : ""}>
           {links.map(([id, text]) => (
-            <Link key={id} href={"/#" + id} onClick={() => setOpen(false)}>
+            <Link
+              key={id}
+              href={id === "blog" ? "/blog/" : "/#" + id}
+              onClick={() => setOpen(false)}
+            >
               {text}
             </Link>
           ))}
@@ -79,27 +83,39 @@ export function Header() {
   );
 }
 
+const symbols: Record<string, string> = {
+  Performance: "M6 6v12M3 9v6m15-9v12m3-9v6M6 12h12",
+  Regeneration: "M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z",
+  Coaching:
+    "M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm4-3a4 4 0 0 1 0 7m1 4a4 4 0 0 1 3 4v2",
+};
+
 export function Posts() {
   const t = useTranslator();
-  const en = useLanguage().language === "en";
   return (
-    <div className="posts">
+    <ul className="posts">
       {blogPosts.map((post) => (
-        <Link
-          className="post card"
-          key={post.slug}
-          href={"/blog/" + post.slug + "/"}
-        >
-          <div className="label">{t(post.category)}</div>
-          <h3>{t(post.title)}</h3>
-          <p>{t(post.excerpt)}</p>
-          <strong>{en ? "Read article" : "Beitrag lesen"} →</strong>
-        </Link>
+        <li key={post.slug}>
+          <Link className="post" href={"/blog/" + post.slug + "/"}>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d={symbols[post.category]} />
+            </svg>
+            {t(post.title)}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
-
 export function Footer() {
   const en = useLanguage().language === "en";
   return (

@@ -237,8 +237,7 @@ p + p {
   box-shadow: none;
 }
 .btn:hover,
-.profiles a:hover,
-.post:hover {
+.profiles a:hover {
   transform: translateY(-3px);
   box-shadow: 0 14px 26px #0f3e9066;
 }
@@ -295,7 +294,6 @@ figcaption {
 }
 .pair,
 .training,
-.posts,
 .profiles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -314,8 +312,7 @@ details {
   padding-left: 22px;
   border-left: 2px solid var(--mint);
 }
-.timeline b,
-.post strong {
+.timeline b {
   color: var(--light);
 }
 .timeline p + b {
@@ -357,20 +354,76 @@ summary:after {
 details[open] summary:after {
   content: "−";
 }
-.posts {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-.post {
+body:has(.blog-index) {
   display: flex;
   flex-direction: column;
-  padding: 28px;
+  min-height: 100svh;
 }
-.post strong {
-  margin-top: auto;
-  padding-top: 24px;
+body:has(.blog-index) .brand small,
+body:has(.blog-index) footer img {
+  display: none;
 }
-.posts + .btn,
+body:has(.blog-index) footer {
+  background: transparent;
+  border-top: 1px solid var(--line);
+  padding: 0;
+}
+body:has(.blog-index) footer .bar {
+  min-height: 72px;
+  font-size: 14px;
+}
+body:has(.blog-index) footer .brand {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.blog-index {
+  flex: 1;
+  background: none;
+  padding: clamp(50px, 8vw, 110px) 0;
+}
+.blog-index .wrap {
+  max-width: 840px;
+}
+.blog-index h1,
+#blog h2 {
+  font-size: clamp(38px, 5vw, 54px);
+  margin: 0 0 32px;
+}
+.posts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.posts li {
+  border-bottom: 1px solid var(--line);
+}
+.post {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  padding: clamp(20px, 2.4vw, 30px) 0;
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.post svg,
+.post span {
+  color: var(--light);
+  width: 28px;
+  font-size: 28px;
+  line-height: 1;
+}
+.post:hover,
+.post:focus-visible {
+  color: var(--light);
+  background: #1255b644;
+}
+.post:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
 p + .btn {
   margin-top: 28px;
 }
@@ -491,9 +544,7 @@ footer {
   .profiles {
     grid-template-columns: repeat(3, 1fr);
   }
-  .posts {
-    grid-template-columns: 1fr;
-  }
+
   figcaption {
     bottom: 22px;
     left: 22px;
@@ -627,4 +678,3 @@ footer {
     transition: none !important;
   }
 }
-

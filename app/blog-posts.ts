@@ -10,7 +10,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "krafttraining-sportart-integrieren",
     category: "Performance",
-    title: "Wie du Krafttraining sinnvoll in deine Sportart integrierst",
+    title: "Krafttraining für deine Sportart",
     excerpt:
       "Warum stark werden allein nicht reicht und wie Athletiktraining wirklich auf deine Leistung einzahlen sollte.",
     content: [
@@ -22,7 +22,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "besser-regenerieren-konstanter-performen",
     category: "Regeneration",
-    title: "Besser regenerieren, konstanter performen",
+    title: "Erholung nach dem Training",
     excerpt:
       "Welche Rolle Schlaf, Belastungssteuerung und Pausen für nachhaltigen Fortschritt spielen.",
     content: [
@@ -34,7 +34,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "individuelles-coaching-statt-standardplan",
     category: "Coaching",
-    title: "Individuelles Coaching statt Training von der Stange",
+    title: "Was bringt dir ein persönlicher Trainingsplan?",
     excerpt:
       "Weshalb persönliche Analyse und klare Struktur den Unterschied zwischen Zufall und Entwicklung machen.",
     content: [

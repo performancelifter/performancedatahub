@@ -1,7 +1,7 @@
 "use client";
 import { useLanguage } from "./i18n";
 import Image from "next/image";
-import Link from "next/link";
+
 import { Posts } from "./shared";
 const socials = [
   {
@@ -249,12 +249,8 @@ export default function Home() {
         </a>
       </section>
       <section id="blog" className="wrap block">
-        <div className="label">{en ? "Blog & insights" : "Blog & Wissen"}</div>
         <h2>{en ? "Training insights" : "Trainingswissen"}</h2>
         <Posts />
-        <Link className="btn secondary" href="/blog/">
-          {en ? "All articles" : "Alle Artikel ansehen"} →
-        </Link>
       </section>
       <section id="profiles" className="wrap block">
         <div className="label">Social Media</div>
