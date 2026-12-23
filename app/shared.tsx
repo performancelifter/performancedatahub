@@ -92,29 +92,47 @@ const symbols: Record<string, string> = {
     "M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm4-3a4 4 0 0 1 0 7m1 4a4 4 0 0 1 3 4v2",
 };
 
-export function Posts() {
+export function Posts({ heading: Heading = "h2" }: { heading?: "h2" | "h3" }) {
+  const en = useLanguage().language === "en";
+  return (
+    <>
+      <Heading className="post-group">
+        {en ? "Myths and Facts" : "Mythen zu Fakten"}
+      </Heading>
+      <PostList myths={true} />
+      <Heading className="post-group">
+        {en ? "More articles" : "Weitere Beiträge"}
+      </Heading>
+      <PostList myths={false} />
+    </>
+  );
+}
+
+function PostList({ myths }: { myths: boolean }) {
   const t = useTranslator();
   return (
     <ul className="posts">
-      {blogPosts.map((post) => (
-        <li key={post.slug}>
-          <Link className="post" href={"/blog/" + post.slug + "/"}>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d={symbols[post.category]} />
-            </svg>
-            {t(post.title)}
-            <span aria-hidden="true">→</span>
-          </Link>
-        </li>
-      ))}
+      {blogPosts
+        .filter((post) => (post.series === "myths") === myths)
+        .map((post) => (
+          <li key={post.slug}>
+            <Link className="post" href={"/blog/" + post.slug + "/"}>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d={symbols[post.category]} />
+              </svg>
+              {t(post.title)}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+        ))}
     </ul>
   );
 }

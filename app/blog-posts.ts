@@ -1,6 +1,7 @@
 export type BlogPost = {
   slug: string;
   category: string;
+  series?: "myths";
   title: string;
   excerpt: string;
   content: (string | { heading: string })[];
@@ -10,6 +11,7 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "ausradeln-oder-auslaufen",
+    series: "myths",
     category: "Cool-down",
     title: "Bringt Ausradeln oder Auslaufen etwas?",
     excerpt:
@@ -33,6 +35,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "mader-schwelle-laktat",
+    series: "myths",
     category: "Leistungsdiagnostik",
     title: "Mader-Schwelle – was bedeuten 2 und 4 mmol/l?",
     excerpt:

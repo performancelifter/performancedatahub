@@ -250,7 +250,7 @@ export default function Home() {
       </section>
       <section id="blog" className="wrap block">
         <h2>Blog</h2>
-        <Posts />
+        <Posts heading="h3" />
       </section>
       <section id="profiles" className="wrap block">
         <div className="label">Social Media</div>

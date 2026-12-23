@@ -695,3 +695,12 @@ article aside a {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.post-group {
+  font: 800 19px/1.4 Manrope, Arial, sans-serif;
+  color: var(--light);
+  margin: 32px 0 12px;
+}
+.post-group + .posts .post {
+  font-size: clamp(16px, 1.7vw, 20px);
+  padding-block: 18px;
+}
