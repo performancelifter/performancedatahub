@@ -84,6 +84,8 @@ export function Header() {
 }
 
 const symbols: Record<string, string> = {
+  "Cool-down": "M2 12h5l3-8 4 16 3-8h5",
+  Leistungsdiagnostik: "M3 3v18h18M6 17l5-6 4 2 6-9",
   Performance: "M6 6v12M3 9v6m15-9v12m3-9v6M6 12h12",
   Regeneration: "M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z",
   Coaching:

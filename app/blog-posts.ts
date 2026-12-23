@@ -3,10 +3,66 @@ export type BlogPost = {
   category: string;
   title: string;
   excerpt: string;
-  content: string[];
+  content: (string | { heading: string })[];
+  sources?: { label: string; url: string }[];
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "ausradeln-oder-auslaufen",
+    category: "Cool-down",
+    title: "Bringt Ausradeln oder Auslaufen etwas?",
+    excerpt:
+      "Lockere Bewegung kann den Laktatwert im Blut schneller senken. Ob du am nächsten Tag wieder fit bist, verrät dieser Wert allein aber nicht.",
+    content: [
+      "Nach dem letzten Intervall joggt dein Trainingspartner noch zwei Runden. Du gehst direkt in die Umkleide. Hat er morgen weniger Muskelkater?",
+      { heading: "Der Mythos" },
+      "Wer nach einer harten Einheit ausläuft oder ausradelt, verhindert Muskelkater und ist am nächsten Tag leistungsfähiger.",
+      { heading: "Was die Forschung zeigt" },
+      "Beim lockeren Weiterbewegen können deine Muskeln Laktat als Energiequelle nutzen. Nach intensiver Belastung sinkt die Laktatkonzentration im Blut dabei oft schneller als in Ruhe.",
+      "Für den nächsten Tag fällt die Bilanz anders aus. In den meisten untersuchten Fällen hatten Sportler nach einem aktiven Cool-down ähnlich viel Muskelkater wie nach einer Pause. Auch bei der Leistung am Folgetag zeigte sich kein verlässlicher Vorteil.",
+      { heading: "Für dein Training" },
+      "Wenn dir ein paar lockere Minuten auf dem Rad oder beim Traben guttun, nutze sie zum Abschalten. Du kannst dich dabei noch entspannt unterhalten. Wenn du nur aus Angst vor Muskelkater eine Extrarunde einlegst, kannst du sie dir sparen.",
+    ],
+    sources: [
+      {
+        label: "Van Hooren & Peake (2018)",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5999142/",
+      },
+    ],
+  },
+  {
+    slug: "mader-schwelle-laktat",
+    category: "Leistungsdiagnostik",
+    title: "Mader-Schwelle – was bedeuten 2 und 4 mmol/l?",
+    excerpt:
+      "Die klassische Mader-Schwelle liegt bei 4 mmol/l Blutlaktat. Die 2 mmol/l stammen aus einem erweiterten Modell. Beide Werte sind Orientierungspunkte.",
+    content: [
+      "Beim Stufentest auf dem Rad steigt der Widerstand alle paar Minuten. Am Ende jeder Stufe wird gemessen, wie viel Laktat in deinem Blut ist. Die Einheit mmol/l steht für Millimol pro Liter.",
+      { heading: "Der Mythos" },
+      "Bei 2 mmol/l beginnt für alle derselbe Trainingsbereich. Ab 4 mmol/l schaltet der Körper komplett auf anaerobe Energiegewinnung um.",
+      { heading: "Was die Forschung zeigt" },
+      "2 mmol/l dienen im klassischen Zwei-Schwellen-Modell als Richtwert für die untere, oft „aerob“ genannte Schwelle. Sie markiert in diesem Modell den Beginn des Übergangsbereichs.",
+      "4 mmol/l markieren die obere Grenze dieses Bereichs. Alois Mader und sein Team schlugen 1976 die Belastung bei diesem Laktatwert als Richtwert vor. Deine Muskeln nutzen auch oberhalb davon weiter Sauerstoff. Die Anteile der verschiedenen Wege der Energiegewinnung verschieben sich allmählich.",
+      { heading: "Für dein Training" },
+      "Angenommen, dein Test zeigt bei 250 Watt genau 4 mmol/l. Damit kennst du deine Leistung an der Mader-Schwelle für diesen Test. Ob dein Laktat bei konstanten 250 Watt stabil bleibt oder weiter steigt, lässt sich mit einer längeren Belastung bei gleicher Leistung prüfen.",
+      "Schau deshalb auf den Verlauf deiner gesamten Laktatkurve. Wenn du zwei Tests vergleichst, achte auch auf die Dauer der Stufen und die Größe der Leistungssprünge.",
+    ],
+    sources: [
+      {
+        label: "Heck & Wackerhage (2024)",
+        url: "https://link.springer.com/article/10.1186/s13102-024-00827-3",
+      },
+      {
+        label: "Kindermann et al. (1979)",
+        url: "https://pubmed.ncbi.nlm.nih.gov/499194/",
+      },
+      {
+        label: "2 & 4 mmol/l (2023)",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10232742/",
+      },
+    ],
+  },
   {
     slug: "krafttraining-sportart-integrieren",
     category: "Performance",

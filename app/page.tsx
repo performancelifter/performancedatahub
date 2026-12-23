@@ -249,7 +249,7 @@ export default function Home() {
         </a>
       </section>
       <section id="blog" className="wrap block">
-        <h2>{en ? "Training insights" : "Trainingswissen"}</h2>
+        <h2>{en ? "Blog – Myths to Facts" : "Blog – Mythen zu Fakten"}</h2>
         <Posts />
       </section>
       <section id="profiles" className="wrap block">

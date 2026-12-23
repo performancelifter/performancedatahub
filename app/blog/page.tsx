@@ -7,8 +7,8 @@ export default function Blog() {
       <div className="wrap">
         <h1>
           {useLanguage().language === "en"
-            ? "Training insights"
-            : "Trainingswissen"}
+            ? "Blog – Myths to Facts"
+            : "Blog – Mythen zu Fakten"}
         </h1>
         <Posts />
       </div>

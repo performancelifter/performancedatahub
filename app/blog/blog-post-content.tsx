@@ -15,9 +15,23 @@ export default function BlogPostContent({ post }: { post: BlogPost }) {
         <p>
           <strong>{t(post.excerpt)}</strong>
         </p>
-        {post.content.map((line) => (
-          <p key={line}>{t(line)}</p>
-        ))}
+        {post.content.map((line) =>
+          typeof line === "string" ? (
+            <p key={line}>{t(line)}</p>
+          ) : (
+            <h2 key={line.heading}>{t(line.heading)}</h2>
+          ),
+        )}
+        {post.sources && (
+          <aside>
+            <strong>{t("Quellen")}</strong>
+            {post.sources.map((source) => (
+              <a key={source.url} href={source.url}>
+                {source.label} ↗
+              </a>
+            ))}
+          </aside>
+        )}
         <Link className="btn" href="/#contact">
           {t("Kontakt")} ↗
         </Link>
