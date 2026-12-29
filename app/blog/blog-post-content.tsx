@@ -8,6 +8,9 @@ export default function BlogPostContent({ post }: { post: BlogPost }) {
   return (
     <main className="wrap block">
       <article>
+        <Link className="label" href="/#about">
+          <span aria-hidden="true">←</span> {t("Zur Startseite")}
+        </Link>
         <Link className="label" href="/blog/">
           ← Blog / {t(post.category)}
         </Link>

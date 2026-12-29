@@ -1,7 +1,7 @@
 export type BlogPost = {
   slug: string;
   category: string;
-  series?: "myths";
+  series: "myths" | "training";
   title: string;
   excerpt: string;
   content: (string | { heading: string })[];
@@ -68,6 +68,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "krafttraining-sportart-integrieren",
+    series: "training",
     category: "Performance",
     title: "Krafttraining für deine Sportart",
     excerpt:
@@ -80,6 +81,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "besser-regenerieren-konstanter-performen",
+    series: "training",
     category: "Regeneration",
     title: "Erholung nach dem Training",
     excerpt:
@@ -92,6 +94,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "individuelles-coaching-statt-standardplan",
+    series: "training",
     category: "Coaching",
     title: "Was bringt dir ein persönlicher Trainingsplan?",
     excerpt:

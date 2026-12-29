@@ -1,8 +1,11 @@
 "use client";
 import { useLanguage } from "./i18n";
+import ImagePreview from "./image-preview";
 import Image from "next/image";
+import Link from "next/link";
+import GoalPyramid from "./goal-pyramid";
 
-import { Posts } from "./shared";
+import { PLMark, Posts } from "./shared";
 const socials = [
   {
     name: "LinkedIn",
@@ -10,7 +13,7 @@ const socials = [
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/performancelifter?igshid=YmMyMTA2M2Y%3D",
+    href: "https://www.instagram.com/performancelifter",
   },
   {
     name: "TikTok",
@@ -76,185 +79,120 @@ function SocialBadge({ name }: { name: (typeof socials)[number]["name"] }) {
 }
 export default function Home() {
   const en = useLanguage().language === "en";
-  const areas = en
-    ? [
-        [
-          "Sport-specific strength",
-          "We choose exercises for the movements that matter in your sport, from jumping to braking.",
-        ],
-        [
-          "Coordination",
-          "We break down changes of direction and practise footwork and balance.",
-        ],
-        [
-          "Isometric training",
-          "We practise holding key positions under load to build stability and control.",
-        ],
-        [
-          "Recovery",
-          "We plan lighter days around competitions and adjust the load based on your feedback.",
-        ],
-      ]
-    : [
-        [
-          "Sportartspezifisches Krafttraining",
-          "Vom Absprung bis zum Abbremsen wählen wir Kraftübungen passend zu den Bewegungen deiner Sportart.",
-        ],
-        [
-          "Koordination",
-          "Wir zerlegen Richtungswechsel in einzelne Schritte und trainieren Fußarbeit und Gleichgewicht.",
-        ],
-        [
-          "Isometrische Übungen",
-          "Du hältst wichtige Positionen unter Spannung und entwickelst so mehr Stabilität und Kontrolle.",
-        ],
-        [
-          "Regeneration",
-          "Wir planen leichtere Tage rund um Wettkämpfe und passen die Belastung an deine Rückmeldungen an.",
-        ],
-      ];
+
   return (
     <main>
       <section className="hero wrap">
         <div className="intro">
-          <div className="label pill">Performance Coaching</div>
+          <div className="label pill">
+            {en ? "Software developer" : "Softwareentwickler"}
+          </div>
           <h1>
-            {en ? "Athleticism." : "Athletik."}
+            Philipp
             <br />
-            {en ? "Structure." : "Struktur."}
-            <br />
-            <span>{en ? "Progress." : "Leistungsfortschritt."}</span>
+            <span>Weinhandl</span>
           </h1>
           <p>
             {en
-              ? "PerformanceLifter brings training, motivation and personal development together in a plan built around your sport."
-              : "PerformanceLifter verbindet Training, Motivation und persönliche Entwicklung zu einem klaren System."}
+              ? "I’m a software developer studying sport and exercise science in Graz. With PerformanceLifter, I combine sports science and software development to help people achieve their sporting goals and maintain their performance over the long term."
+              : "Ich bin Softwareentwickler und studiere Sport- und Bewegungswissenschaften in Graz. Mit PerformanceLifter verbinde ich Sportwissenschaft und Softwareentwicklung, um Menschen dabei zu unterstützen, ihre sportlichen Ziele zu erreichen und ihre Leistungsfähigkeit langfristig zu erhalten."}
           </p>
-          <div className="actions">
-            <a className="btn" href="#profiles">
-              {en ? "View profiles" : "Profile ansehen"} <span>↗</span>
-            </a>
-            <a className="btn secondary" href="#about">
-              {en ? "More about me" : "Mehr über mich"} <span>↓</span>
-            </a>
-          </div>
-          <div className="facts">
-            <div>
-              <b>1:1</b>
-              {en ? "Individual coaching" : "Individuelles Coaching"}
-            </div>
-            <div>
-              <b>360°</b>
-              {en ? "Performance approach" : "Performance-Ansatz"}
-            </div>
-          </div>
         </div>
-        <figure className="portrait">
+        <ImagePreview
+          className="portrait"
+          src="/pl/philipp-portrait.webp"
+          label={en ? "View full portrait" : "Ganzes Porträt ansehen"}
+          alt="Philipp Weinhandl"
+          width={1024}
+          height={1024}
+        >
           <Image
-            src="/Persoenliches_Bild_zugeschnitten.jpeg"
+            src="/pl/philipp-closeup.webp"
             alt="Philipp Weinhandl"
-            width={800}
-            height={800}
+            width={1254}
+            height={1254}
             priority
           />
-          <figcaption>
-            <Image
-              src="/performancelifter_logo.png"
-              alt=""
-              width={68}
-              height={68}
-            />
-            <div>
-              Philipp Weinhandl<small>Performance Coach</small>
-            </div>
-          </figcaption>
-        </figure>
+        </ImagePreview>
       </section>
       <section className="wrap block pair" id="about">
         <div className="card">
           <div className="label">{en ? "About me" : "Über mich"}</div>
           <h2>
-            {en ? "I’m Philipp Weinhandl." : "Ich bin Philipp Weinhandl."}
+            {en
+              ? "From football to app development"
+              : "Vom Fußball zur App-Entwicklung"}
           </h2>
           <p>
             {en
-              ? "I combine sports science and health informatics in my coaching. Your training data and your feedback help us see which exercises make a difference in your sport."
-              : "In meinem Coaching verbinde ich Sportwissenschaft und Gesundheitsinformatik. Deine Trainingsdaten und dein Feedback zeigen uns, welche Übungen dich in deiner Sportart weiterbringen."}
+              ? "I learnt to code while studying health informatics at FH JOANNEUM. Today I develop an app for football players and clubs. My own years on the pitch inspired me to help others achieve their sporting goals. That’s why I’m studying sport and exercise science at the University of Graz alongside my work."
+              : "Im Studium der Gesundheitsinformatik an der FH JOANNEUM habe ich programmieren gelernt. Heute entwickle ich eine App für Fußballspieler und Vereine. Meine Zeit als Fußballer hat in mir den Wunsch geweckt, andere bei ihren sportlichen Zielen zu unterstützen. Deshalb studiere ich neben meinem Beruf Sport- und Bewegungswissenschaften an der Universität Graz."}
           </p>
-          <p>
-            {en
-              ? "We start with a situation you want to improve. If you want a faster start, for example, we measure your first ten metres and use that time to track progress."
-              : "Am Anfang steht eine Situation, in der du besser werden willst. Geht es etwa um deinen Antritt, messen wir deine Zeit auf den ersten zehn Metern. So können wir deinen Fortschritt im Training überprüfen."}
-          </p>
+          <Link className="btn" href="/ueber-mich/">
+            {en ? "More about me" : "Mehr über mich"}
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
         <div className="card">
           <div className="label">{en ? "My background" : "Mein Weg"}</div>
-          <h2>{en ? "Education & development" : "Ausbildung & Entwicklung"}</h2>
+          <h2>{en ? "Education and work" : "Ausbildung und Beruf"}</h2>
           <div className="timeline">
+            <b>{en ? "Current role" : "Beruflich"}</b>
+            <h3>{en ? "Mobile App Developer" : "Mobile-App-Entwickler"}</h3>
+            <p>{en ? "Part-time alongside my studies" : "Teilzeit neben dem Studium"}</p>
             <b>2024 – {en ? "present" : "heute"}</b>
             <h3>
               {en
-                ? "Sport and Exercise Science"
-                : "Sport- und Bewegungswissenschaften"}
+                ? "Bachelor in Sport and Exercise Science"
+                : "Bachelor in Sport- und Bewegungswissenschaften"}
             </h3>
             <p>
               {en ? "University of Graz" : "Karl-Franzens-Universität Graz"}
             </p>
             <b>2021 – 2024</b>
-            <h3>{en ? "Health Informatics" : "Gesundheitsinformatik"}</h3>
-            <p>FH JOANNEUM</p>
+            <h3>{en ? "Bachelor in Health Informatics" : "Bachelor in Gesundheitsinformatik"}</h3>
+            <p>FH JOANNEUM Graz</p>
           </div>
         </div>
       </section>
-      <section className="wrap block training" id="services">
-        <div>
-          <div className="label">{en ? "Services" : "Leistungen"}</div>
-          <h2>
-            {en
-              ? "Four parts of your training"
-              : "Die vier Bausteine deines Trainings"}
-          </h2>
-          {areas.map(([title, text], i) => (
-            <details key={i} open={i === 0}>
-              <summary>{title}</summary>
-              <p>{text}</p>
-            </details>
-          ))}
+
+      <section className="wrap block" id="projects">
+        <h2>{en ? "Projects" : "Projekte"}</h2>
+        <div className="training" id="app">
+          <div>
+            <h3>{en ? "My app idea" : "Meine App-Idee"}</h3>
+            <p>
+              {en
+                ? "Imagine you want to walk up the hill near home without stopping. My idea is a personal activity diary where you could set a goal, record your starting point and compare your walks over time."
+                : "Stell dir vor, du möchtest den Hügel vor deiner Haustür ohne Pause hinaufgehen. Meine Idee ist ein Bewegungstagebuch, in dem du dein Ziel festhalten, deinen Ausgangspunkt beschreiben und später deine Spaziergänge vergleichen könntest."}
+            </p>
+            <p>
+              {en
+                ? "The app is still a concept. It’s for anyone who wants to move more, whether or not they play a sport."
+                : "Die App ist noch ein Konzept. Sie richtet sich an alle, die sich mehr bewegen möchten, egal ob sie Sport treiben oder nicht."}
+            </p>
+            <h3>{en ? "How to read the pyramid" : "So liest du die Pyramide"}</h3>
+            <p>
+              {en
+                ? "Start at the bottom with your goal. For a simple baseline, count your breaks on the first walk. After a few weeks of practice, try the same route at a similar pace. How many breaks do you need now?"
+                : "Unten steht dein Ziel. Für einen einfachen Ausgangswert zählst du beim ersten Aufstieg deine Pausen. Nach ein paar Wochen Übung gehst du dieselbe Strecke in ähnlichem Tempo. Wie viele Pausen brauchst du jetzt?"}
+            </p>
+          </div>
+          <GoalPyramid />
         </div>
-        <a className="pyramid" href="/Zielsetzungspyramide.jpg">
-          <Image
-            width={540}
-            height={960}
-            src="/Zielsetzungspyramide.jpg"
-            alt={
-              en
-                ? "Goal pyramid from visualising your goals to focused training and success (German)"
-                : "Zielsetzungspyramide mit Visualisierung der Trainingsziele, gezieltem Training und Erfolg"
-            }
-          />
-        </a>
-      </section>
-      <section className="wrap block card">
-        <div className="label">
-          {en ? "Working together" : "Zusammenarbeit"}
-        </div>
-        <h2>{en ? "A plan for your goal" : "Dein Ziel, dein Trainingsplan"}</h2>
-        <p>
-          {en
-            ? "In one-to-one coaching we review your starting point, choose a measurable goal and build a plan around your training week. We check your progress together and adapt the sessions along the way."
-            : "Im 1:1-Coaching bestimmen wir deinen aktuellen Leistungsstand und legen gemeinsam ein messbares Ziel fest. Ich plane deine Einheiten rund um deinen Alltag und deine Wettkämpfe. Wir prüfen regelmäßig, wie sich deine Leistung entwickelt, und passen den Plan an."}
-        </p>
-        <a className="btn" href="#contact">
-          {en ? "Enquire about coaching" : "Coaching anfragen"} →
-        </a>
       </section>
       <section id="blog" className="wrap block">
         <h2>Blog</h2>
         <Posts heading="h3" />
       </section>
       <section id="profiles" className="wrap block">
-        <div className="label">Social Media</div>
-        <h2>{en ? "All my profiles" : "Alle Profile an einem Ort"}</h2>
+        <div className="profiles-heading">
+          <PLMark />
+          <div>
+            <div className="label">Social Media</div>
+            <h2>{en ? "My profiles" : "Meine Profile"}</h2>
+          </div>
+        </div>
         <div className="profiles">
           {socials.map(({ name, href }) => (
             <a key={name} href={href} target="_blank" rel="noopener noreferrer">
@@ -268,19 +206,13 @@ export default function Home() {
       <section id="contact">
         <div className="wrap block">
           <div className="label">{en ? "Contact" : "Kontakt"}</div>
-          <h2>{en ? "What’s your goal?" : "Was ist dein sportliches Ziel?"}</h2>
+          <h2>{en ? "Get in touch" : "Schreib mir"}</h2>
           <p>
             {en
-              ? "Tell me about your sport, how often you train and what you want to achieve."
-              : "Schreib mir, welche Sportart du ausübst, wie oft du trainierst und was du erreichen möchtest."}
+              ? "Have a question about my projects or a topic for the blog? I’d love to hear from you."
+              : "Hast du eine Frage zu meinen Projekten oder einen Themenvorschlag für den Blog? Ich freue mich auf deine Nachricht."}
           </p>
-          <a
-            className="btn"
-            href={
-              "mailto:performancelifter@gmail.com?subject=" +
-              (en ? "Coaching%20request" : "Coachinganfrage")
-            }
-          >
+          <a className="btn" href="mailto:performancelifter@gmail.com">
             performancelifter@gmail.com ↗
           </a>
         </div>
